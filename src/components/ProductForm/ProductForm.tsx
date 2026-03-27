@@ -4,10 +4,34 @@ import { useDispatch } from 'react-redux'
 import { addProduct, showNotification, clearNotification } from '../../store/action'
 import { validateProductForm } from '../../store/validateProductForm'
 
+function getStarFillPercent(rating: number, starIndex: number) {
+  const fill = (rating - starIndex) * 100
+  return Math.max(0, Math.min(100, fill))
+}
+
+function renderRatingStars(rating: number) {
+  return (
+    <span className="rating-stars" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((starIndex) => (
+        <span key={starIndex} className="rating-stars__item">
+          <span className="rating-stars__base">☆</span>
+          <span
+            className="rating-stars__fill"
+            style={{ width: `${getStarFillPercent(rating, starIndex)}%` }}
+          >
+            ★
+          </span>
+        </span>
+      ))}
+    </span>
+  )
+}
+
 export function ProductForm() {
   const dispatch = useDispatch()
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [ratingValue, setRatingValue] = useState(4)
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -68,6 +92,7 @@ export function ProductForm() {
       setTimeout(() => dispatch(clearNotification()), 2500)
       setErrors({})
       form.reset()
+      setRatingValue(4)
     } finally {
       setIsSubmitting(false)
     }
@@ -90,7 +115,22 @@ export function ProductForm() {
         </select>
         <input className="input" type="text" name="brand" placeholder="Бренд" />
         {errors.brand && <p className="form-error">{errors.brand}</p>}
-        <input className="input" type="number" step="0.1" name="rating" placeholder="Рейтинг (1-5)" min={1} max={5} />
+        <div className="rating-control">
+          <label htmlFor="rating" className="rating-control__label">
+            Рейтинг: <strong>{ratingValue.toFixed(1)}</strong> {renderRatingStars(ratingValue)}
+          </label>
+          <input
+            id="rating"
+            className="input rating-slider"
+            type="range"
+            name="rating"
+            min={1}
+            max={5}
+            step={0.1}
+            value={ratingValue}
+            onChange={(event) => setRatingValue(Number(event.target.value))}
+          />
+        </div>
         {errors.rating && <p className="form-error">{errors.rating}</p>}
         <input className="input" type="number" name="reviewsCount" placeholder="Количество отзывов" />
         <label className="checkbox-row">
