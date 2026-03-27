@@ -15,6 +15,7 @@ export type SortControlsProps = {
   onBrandChange: (value: string) => void
   onSearchQueryChange: (value: string) => void
   onShowOnlyFavoritesChange: (value: boolean) => void
+  onExportCatalog: () => void
 }
 
 export function SortControls({
@@ -32,6 +33,7 @@ export function SortControls({
   onBrandChange,
   onSearchQueryChange,
   onShowOnlyFavoritesChange,
+  onExportCatalog,
 }: SortControlsProps) {
   return (
     <div className="sort-controls">
@@ -94,6 +96,9 @@ export function SortControls({
       </label>
       <button type="button" className="sort-order-btn" onClick={onSortOrderToggle} aria-label="Переключить порядок сортировки">
         {sortOrder === 'asc' ? '↑' : '↓'}
+      </button>
+      <button type="button" className="export-json-btn" onClick={onExportCatalog} aria-label="Экспорт каталога в JSON">
+        Экспорт JSON
       </button>
     </div>
   )
