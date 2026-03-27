@@ -1,4 +1,5 @@
 import type { Product } from '../../store/types'
+import { RatingStars } from '../UI/RatingStars'
 
 type ProductCardProps = {
   product: Product
@@ -12,29 +13,6 @@ function getDiscountPercent(price: number, originalPrice?: number) {
   }
 
   return Math.round(((originalPrice - price) / originalPrice) * 100)
-}
-
-function getStarFillPercent(rating: number, starIndex: number) {
-  const fill = (rating - starIndex) * 100
-  return Math.max(0, Math.min(100, fill))
-}
-
-function renderRatingStars(rating: number) {
-  return (
-    <span className="rating-stars" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((starIndex) => (
-        <span key={starIndex} className="rating-stars__item">
-          <span className="rating-stars__base">☆</span>
-          <span
-            className="rating-stars__fill"
-            style={{ width: `${getStarFillPercent(rating, starIndex)}%` }}
-          >
-            ★
-          </span>
-        </span>
-      ))}
-    </span>
-  )
 }
 
 export function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCardProps) {
@@ -83,7 +61,7 @@ export function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCa
 
         <div className="product-card__meta">
           <span className="product-card__rating" aria-label={`Рейтинг ${product.rating.toFixed(1)} из 5`}>
-            {renderRatingStars(product.rating)} {product.rating.toFixed(1)}
+            <RatingStars rating={product.rating} /> {product.rating.toFixed(1)}
           </span>
           <span className={isOutOfStock ? 'status status--out' : 'status status--in'}>
             {isOutOfStock ? 'Нет в наличии' : 'В наличии'}
