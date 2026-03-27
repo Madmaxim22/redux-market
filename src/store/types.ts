@@ -56,5 +56,7 @@ export interface RootState {
     selectedBrand: string;
     searchQuery: string;
     notification: string | null;
+    favoriteProductIds: string[];
+    showOnlyFavorites: boolean;
   };
 }

@@ -5,6 +5,8 @@ export const ADD_PRODUCT = 'ADD_PRODUCT' as const
 export const SET_SORT = 'SET_SORT' as const
 export const SET_FILTERS = 'SET_FILTERS' as const
 export const SET_SEARCH_QUERY = 'SET_SEARCH_QUERY' as const
+export const TOGGLE_FAVORITE = 'TOGGLE_FAVORITE' as const
+export const SET_SHOW_ONLY_FAVORITES = 'SET_SHOW_ONLY_FAVORITES' as const
 export type SortBy = 'name' | 'price' | 'rating'
 export type SortOrder = 'asc' | 'desc'
 
@@ -41,6 +43,16 @@ export const setFilters = (category: string, brand: string) => ({
 export const setSearchQuery = (query: string) => ({
   type: SET_SEARCH_QUERY,
   payload: query,
+})
+
+export const toggleFavorite = (productId: string) => ({
+  type: TOGGLE_FAVORITE,
+  payload: productId,
+})
+
+export const setShowOnlyFavorites = (value: boolean) => ({
+  type: SET_SHOW_ONLY_FAVORITES,
+  payload: value,
 })
 
 export const setFormField = (field: string, value: any) => ({

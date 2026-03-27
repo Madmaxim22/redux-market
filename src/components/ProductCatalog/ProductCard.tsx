@@ -2,6 +2,8 @@ import type { Product } from '../../store/types'
 
 type ProductCardProps = {
   product: Product
+  isFavorite: boolean
+  onToggleFavorite: (id: string) => void
 }
 
 function getDiscountPercent(price: number, originalPrice?: number) {
@@ -35,7 +37,7 @@ function renderRatingStars(rating: number) {
   )
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCardProps) {
   const discountPercent = getDiscountPercent(product.price, product.originalPrice)
   const hasDiscount = Boolean(discountPercent)
   const isOutOfStock = !product.available
@@ -43,6 +45,15 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="product-card">
       <div className="product-card__media">
+        <button
+          type="button"
+          className={`favorite-btn${isFavorite ? ' favorite-btn--active' : ''}`}
+          onClick={() => onToggleFavorite(product.id)}
+          aria-label={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+          title={isFavorite ? 'Убрать из избранного' : 'Добавить в избранное'}
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
         <div className="product-card__badges">
           {product.isNew && <span className="badge badge--new">Новинка</span>}
           {hasDiscount && <span className="badge badge--discount">Скидка</span>}

@@ -1,8 +1,17 @@
-import { SHOW_NOTIFICATION, CLEAR_NOTIFICATION, SET_SORT, SET_FILTERS, SET_SEARCH_QUERY } from './action'
+import {
+  SHOW_NOTIFICATION,
+  CLEAR_NOTIFICATION,
+  SET_SORT,
+  SET_FILTERS,
+  SET_SEARCH_QUERY,
+  TOGGLE_FAVORITE,
+  SET_SHOW_ONLY_FAVORITES,
+} from './action'
 import { showNotification, clearNotification } from './action'
 import { setSort } from './action'
 import { setFilters } from './action'
 import { setSearchQuery } from './action'
+import { toggleFavorite, setShowOnlyFavorites } from './action'
 
 type UiState = {
   sortBy: 'name' | 'price' | 'rating'
@@ -11,6 +20,8 @@ type UiState = {
   selectedBrand: string
   searchQuery: string
   notification: string | null
+  favoriteProductIds: string[]
+  showOnlyFavorites: boolean
 }
 
 const initialState: UiState = {
@@ -20,6 +31,8 @@ const initialState: UiState = {
   selectedBrand: 'all',
   searchQuery: '',
   notification: null,
+  favoriteProductIds: [],
+  showOnlyFavorites: false,
 }
 
 type UiAction =
@@ -28,6 +41,8 @@ type UiAction =
   | ReturnType<typeof setSort>
   | ReturnType<typeof setFilters>
   | ReturnType<typeof setSearchQuery>
+  | ReturnType<typeof toggleFavorite>
+  | ReturnType<typeof setShowOnlyFavorites>
 
 export function uiReducer(state = initialState, action: UiAction) {
   switch (action.type) {
@@ -47,6 +62,20 @@ export function uiReducer(state = initialState, action: UiAction) {
       return {
         ...state,
         searchQuery: action.payload,
+      }
+    case TOGGLE_FAVORITE: {
+      const alreadyFavorite = state.favoriteProductIds.includes(action.payload)
+      return {
+        ...state,
+        favoriteProductIds: alreadyFavorite
+          ? state.favoriteProductIds.filter((id) => id !== action.payload)
+          : [...state.favoriteProductIds, action.payload],
+      }
+    }
+    case SET_SHOW_ONLY_FAVORITES:
+      return {
+        ...state,
+        showOnlyFavorites: action.payload,
       }
     case SHOW_NOTIFICATION:
       return {

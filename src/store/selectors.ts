@@ -8,18 +8,21 @@ export const selectSortedProducts = createSelector(
    (state: RootState) => state.ui.sortOrder,
    (state: RootState) => state.ui.selectedCategory,
    (state: RootState) => state.ui.selectedBrand,
-   (state: RootState) => state.ui.searchQuery],
-  (products, sortBy, sortOrder, selectedCategory, selectedBrand, searchQuery) => {
+   (state: RootState) => state.ui.searchQuery,
+   (state: RootState) => state.ui.favoriteProductIds,
+   (state: RootState) => state.ui.showOnlyFavorites],
+  (products, sortBy, sortOrder, selectedCategory, selectedBrand, searchQuery, favoriteProductIds, showOnlyFavorites) => {
     const normalizedQuery = searchQuery.trim().toLowerCase()
     const filtered = products.filter((product) => {
       const categoryMatches = selectedCategory === 'all' || product.category === selectedCategory
       const brandMatches = selectedBrand === 'all' || product.brand === selectedBrand
+      const favoriteMatches = !showOnlyFavorites || favoriteProductIds.includes(product.id)
       const searchMatches =
         normalizedQuery.length === 0 ||
         product.name.toLowerCase().includes(normalizedQuery) ||
         product.brand.toLowerCase().includes(normalizedQuery)
 
-      return categoryMatches && brandMatches && searchMatches
+      return categoryMatches && brandMatches && favoriteMatches && searchMatches
     })
 
     const sorted = [...filtered].sort((a, b) => {

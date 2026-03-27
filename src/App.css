@@ -194,6 +194,10 @@ body {
   gap: 0.5rem;
 }
 
+.sort-controls input[type='checkbox'] {
+  margin: 0;
+}
+
 .sort-controls__search {
   flex: 1 1 100%;
   width: 100%;
@@ -260,6 +264,33 @@ body {
 .product-card__media {
   position: relative;
   padding: 0.7rem;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  width: 2rem;
+  height: 2rem;
+  color: #475569;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.favorite-btn:hover {
+  border-color: #fda4af;
+  color: #e11d48;
+}
+
+.favorite-btn--active {
+  color: #e11d48;
+  border-color: #fb7185;
+  background: #fff1f2;
 }
 
 .product-card__placeholder {

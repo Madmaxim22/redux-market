@@ -6,6 +6,7 @@ type SortControlsProps = {
   selectedCategory: string
   selectedBrand: string
   searchQuery: string
+  showOnlyFavorites: boolean
   categories: string[]
   brands: string[]
   onSortByChange: (value: SortBy) => void
@@ -13,6 +14,7 @@ type SortControlsProps = {
   onCategoryChange: (value: string) => void
   onBrandChange: (value: string) => void
   onSearchQueryChange: (value: string) => void
+  onShowOnlyFavoritesChange: (value: boolean) => void
 }
 
 export function SortControls({
@@ -21,6 +23,7 @@ export function SortControls({
   selectedCategory,
   selectedBrand,
   searchQuery,
+  showOnlyFavorites,
   categories,
   brands,
   onSortByChange,
@@ -28,6 +31,7 @@ export function SortControls({
   onCategoryChange,
   onBrandChange,
   onSearchQueryChange,
+  onShowOnlyFavoritesChange,
 }: SortControlsProps) {
   return (
     <div className="sort-controls">
@@ -66,6 +70,15 @@ export function SortControls({
             <option key={brand} value={brand}>{brand}</option>
           ))}
         </select>
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={showOnlyFavorites}
+          onChange={(event) => onShowOnlyFavoritesChange(event.target.checked)}
+          aria-label="Показать только избранные"
+        />
+        <span>Только избранные</span>
       </label>
       <label>
         <span>Сортировка:</span>
