@@ -52,6 +52,8 @@ export interface RootState {
   ui: {
     sortBy: 'name' | 'price' | 'rating';
     sortOrder: 'asc' | 'desc';
+    selectedCategory: string;
+    selectedBrand: string;
     notification: string | null;
   };
 }

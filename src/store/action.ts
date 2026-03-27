@@ -3,6 +3,7 @@ import { nanoid } from 'nanoid'
 
 export const ADD_PRODUCT = 'ADD_PRODUCT' as const
 export const SET_SORT = 'SET_SORT' as const
+export const SET_FILTERS = 'SET_FILTERS' as const
 export type SortBy = 'name' | 'price' | 'rating'
 export type SortOrder = 'asc' | 'desc'
 
@@ -29,6 +30,11 @@ export const addProduct = (product: NewProductPayload) => ({
 export const setSort = (sortBy: SortBy, sortOrder: SortOrder) => ({
   type: SET_SORT,
   payload: { sortBy, sortOrder },
+})
+
+export const setFilters = (category: string, brand: string) => ({
+  type: SET_FILTERS,
+  payload: { category, brand },
 })
 
 export const setFormField = (field: string, value: any) => ({
