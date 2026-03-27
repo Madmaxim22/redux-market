@@ -59,9 +59,13 @@ export function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCa
           {hasDiscount && <span className="badge badge--discount">Скидка</span>}
           {isOutOfStock && <span className="badge badge--out">Нет в наличии</span>}
         </div>
-        <div className="product-card__placeholder" aria-hidden="true">
-          <span>Фото</span>
-        </div>
+        {product.imageUrl ? (
+          <img className="product-card__image" src={product.imageUrl} alt={product.name} loading="lazy" />
+        ) : (
+          <div className="product-card__placeholder" aria-hidden="true">
+            <span>Фото</span>
+          </div>
+        )}
       </div>
 
       <div className="product-card__body">

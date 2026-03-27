@@ -125,6 +125,52 @@ body {
   background: #dbeafe;
 }
 
+.image-upload {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.image-upload__label {
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.image-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-upload__field {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.image-upload__field:hover {
+  border-color: #94a3b8;
+}
+
+.image-upload__input:focus-visible + .image-upload__field {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.image-upload__preview {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+
 .rating-stars {
   display: inline-flex;
   align-items: center;
@@ -301,6 +347,14 @@ body {
   place-items: center;
   color: #64748b;
   font-weight: 600;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
 }
 
 .product-card__badges {

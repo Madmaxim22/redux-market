@@ -34,6 +34,17 @@ export function ProductForm() {
   const [ratingValue, setRatingValue] = useState(4)
   const [featureInput, setFeatureInput] = useState('')
   const [features, setFeatures] = useState<string[]>([])
+  const [imagePreview, setImagePreview] = useState('')
+  const [imageName, setImageName] = useState('')
+
+  const readFileAsDataUrl = (file: File): Promise<string> => (
+    new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result ?? ''))
+      reader.onerror = () => reject(new Error('Не удалось прочитать изображение'))
+      reader.readAsDataURL(file)
+    })
+  )
 
   const addFeature = () => {
     const trimmed = featureInput.trim()
@@ -72,6 +83,7 @@ export function ProductForm() {
     const reviewsCount = Number(formData.get('reviewsCount') ?? 0)
     const available = availableInput?.checked ?? false
     const description = String(formData.get('description') ?? '')
+    const imageFile = formData.get('image') as File | null
 
     const errors = validateProductForm({
       name,
@@ -90,6 +102,7 @@ export function ProductForm() {
     setIsSubmitting(true)
     try {
       await new Promise((resolve) => setTimeout(resolve, 800))
+      const imageUrl = imageFile && imageFile.size > 0 ? await readFileAsDataUrl(imageFile) : undefined
 
       dispatch(addProduct({
         name,
@@ -101,6 +114,7 @@ export function ProductForm() {
         reviewsCount,
         available,
         description,
+        imageUrl,
         features,
         isNew: true,
         hasDiscount: originalPrice > price,
@@ -112,6 +126,8 @@ export function ProductForm() {
       setRatingValue(4)
       setFeatureInput('')
       setFeatures([])
+      setImagePreview('')
+      setImageName('')
     } finally {
       setIsSubmitting(false)
     }
@@ -121,9 +137,9 @@ export function ProductForm() {
     <section className="form-section">
       <h1 className="page-title">Redux Market</h1>
       <form className="product-form" onSubmit={handleSubmit}>
-        <input className="input" type="text" name="name" placeholder="Название товара" required />
+        <input className="input" type="text" name="name" placeholder="Название товара" />
         {errors.name && <p className="form-error">{errors.name}</p>}
-        <input className="input" type="number" name="price" placeholder="Цена" min={1} step="0.01" required />
+        <input className="input" type="number" name="price" placeholder="Цена" min={1} step="0.01" />
         {errors.price && <p className="form-error">{errors.price}</p>}
         <input className="input" type="number" name="originalPrice" placeholder="Первоначальная цена (опционально)" min={1} step="0.01" />
         {errors.originalPrice && <p className="form-error">{errors.originalPrice}</p>}
@@ -132,7 +148,7 @@ export function ProductForm() {
             <option key={category} value={category}>{category}</option>
           ))}
         </select>
-        <input className="input" type="text" name="brand" placeholder="Бренд" required />
+        <input className="input" type="text" name="brand" placeholder="Бренд"  />
         {errors.brand && <p className="form-error">{errors.brand}</p>}
         <div className="rating-control">
           <label htmlFor="rating" className="rating-control__label">
@@ -156,8 +172,34 @@ export function ProductForm() {
           <input type="checkbox" name="available" />
           <span>В наличии</span>
         </label>
-        <textarea className="input textarea" name="description" placeholder="Описание" required />
+        <textarea className="input textarea" name="description" placeholder="Описание" />
         {errors.description && <p className="form-error">{errors.description}</p>}
+        <div className="image-upload">
+          <label className="image-upload__label">Изображение товара</label>
+          <input
+            id="image-input"
+            className="image-upload__input"
+            type="file"
+            name="image"
+            accept="image/*"
+            onChange={(event) => {
+              const file = event.target.files?.[0]
+              if (!file) {
+                setImagePreview('')
+                setImageName('')
+                return
+              }
+              setImageName(file.name)
+              void readFileAsDataUrl(file).then(setImagePreview).catch(() => setImagePreview(''))
+            }}
+          />
+          <label className="image-upload__field" htmlFor="image-input">
+            {imageName || 'Нажмите, чтобы выбрать изображение'}
+          </label>
+          {imagePreview && (
+            <img className="image-upload__preview" src={imagePreview} alt="Предпросмотр товара" />
+          )}
+        </div>
         <div className="feature-control">
           <label className="feature-control__label" htmlFor="feature-input">Особенности</label>
           <div className="feature-control__row">

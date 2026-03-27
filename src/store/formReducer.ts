@@ -1,6 +1,6 @@
 import { SET_FORM_FIELD, ADD_FEATURE, REMOVE_FEATURE, VALIDATE_FORM, CLEAR_FORM, SET_SUBMITTING } from './action'
 import { setFormField, addFeature, removeFeature, validateForm, clearForm, setSubmitting } from './action'
-import { validateProductForm } from './validateProductForm'
+import { validateProductForm, type ProductFormValues } from './validateProductForm'
 
 
 type FormState = {
@@ -58,9 +58,18 @@ export function formReducer(state = initialState, action: FormAction) {
         features: state.features.filter((_, index) => index !== action.payload),
       }
     case VALIDATE_FORM:
+      const formValues: ProductFormValues = {
+        name: state.name,
+        price: Number(state.price) || 0,
+        originalPrice: Number(state.originalPrice) || 0,
+        brand: state.brand,
+        rating: Number(state.rating) || 0,
+        description: state.description,
+      }
+
       return {
         ...state,
-        errors: validateProductForm(state),
+        errors: validateProductForm(formValues),
       }
     case CLEAR_FORM:
       return initialState
