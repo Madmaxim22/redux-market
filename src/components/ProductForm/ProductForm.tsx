@@ -32,6 +32,27 @@ export function ProductForm() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [ratingValue, setRatingValue] = useState(4)
+  const [featureInput, setFeatureInput] = useState('')
+  const [features, setFeatures] = useState<string[]>([])
+
+  const addFeature = () => {
+    const trimmed = featureInput.trim()
+    if (!trimmed) {
+      return
+    }
+
+    setFeatures((prev) => {
+      if (prev.includes(trimmed)) {
+        return prev
+      }
+      return [...prev, trimmed]
+    })
+    setFeatureInput('')
+  }
+
+  const removeFeature = (indexToRemove: number) => {
+    setFeatures((prev) => prev.filter((_, index) => index !== indexToRemove))
+  }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -51,10 +72,6 @@ export function ProductForm() {
     const reviewsCount = Number(formData.get('reviewsCount') ?? 0)
     const available = availableInput?.checked ?? false
     const description = String(formData.get('description') ?? '')
-    const features = String(formData.get('features') ?? '')
-      .split(',')
-      .map((feature) => feature.trim())
-      .filter(Boolean)  
 
     const errors = validateProductForm({
       name,
@@ -93,6 +110,8 @@ export function ProductForm() {
       setErrors({})
       form.reset()
       setRatingValue(4)
+      setFeatureInput('')
+      setFeatures([])
     } finally {
       setIsSubmitting(false)
     }
@@ -102,18 +121,18 @@ export function ProductForm() {
     <section className="form-section">
       <h1 className="page-title">Redux Market</h1>
       <form className="product-form" onSubmit={handleSubmit}>
-        <input className="input" type="text" name="name" placeholder="Название товара" />
+        <input className="input" type="text" name="name" placeholder="Название товара" required />
         {errors.name && <p className="form-error">{errors.name}</p>}
-        <input className="input" type="number" name="price" placeholder="Текущая цена" min={1} />
+        <input className="input" type="number" name="price" placeholder="Цена" min={1} step="0.01" required />
         {errors.price && <p className="form-error">{errors.price}</p>}
-        <input className="input" type="number" name="originalPrice" placeholder="Старая цена (если есть скидка)" min={1} />
+        <input className="input" type="number" name="originalPrice" placeholder="Первоначальная цена (опционально)" min={1} step="0.01" />
         {errors.originalPrice && <p className="form-error">{errors.originalPrice}</p>}
         <select className="input" name="category">
           {CATEGORIES.map((category) => (
             <option key={category} value={category}>{category}</option>
           ))}
         </select>
-        <input className="input" type="text" name="brand" placeholder="Бренд" />
+        <input className="input" type="text" name="brand" placeholder="Бренд" required />
         {errors.brand && <p className="form-error">{errors.brand}</p>}
         <div className="rating-control">
           <label htmlFor="rating" className="rating-control__label">
@@ -132,14 +151,49 @@ export function ProductForm() {
           />
         </div>
         {errors.rating && <p className="form-error">{errors.rating}</p>}
-        <input className="input" type="number" name="reviewsCount" placeholder="Количество отзывов" />
+        <input className="input" type="number" name="reviewsCount" placeholder="Количество отзывов" min={0} step={1} defaultValue={0} />
         <label className="checkbox-row">
           <input type="checkbox" name="available" />
           <span>В наличии</span>
         </label>
-        <textarea className="input textarea" name="description" placeholder="Описание" />
+        <textarea className="input textarea" name="description" placeholder="Описание" required />
         {errors.description && <p className="form-error">{errors.description}</p>}
-        <input className="input" type="text" name="features" placeholder="Характеристики через запятую" />
+        <div className="feature-control">
+          <label className="feature-control__label" htmlFor="feature-input">Особенности</label>
+          <div className="feature-control__row">
+            <input
+              id="feature-input"
+              className="input"
+              type="text"
+              value={featureInput}
+              onChange={(event) => setFeatureInput(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  addFeature()
+                }
+              }}
+              placeholder="Введите особенность и нажмите Enter"
+            />
+            <button type="button" className="feature-control__add-btn" onClick={addFeature}>
+              Добавить
+            </button>
+          </div>
+          {features.length > 0 && (
+            <div className="feature-tags" aria-label="Список особенностей">
+              {features.map((feature, index) => (
+                <button
+                  key={`${feature}-${index}`}
+                  type="button"
+                  className="feature-tag"
+                  onClick={() => removeFeature(index)}
+                >
+                  {feature} <span aria-hidden="true">x</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         <button className="submit-btn" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Добавление...' : 'Добавить товар'}
         </button>

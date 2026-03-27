@@ -76,6 +76,55 @@ body {
   padding: 0;
 }
 
+.feature-control {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.feature-control__label {
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.feature-control__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem;
+}
+
+.feature-control__add-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+
+.feature-control__add-btn:hover {
+  border-color: #94a3b8;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.feature-tag {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e3a8a;
+  border-radius: 999px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.feature-tag:hover {
+  background: #dbeafe;
+}
+
 .rating-stars {
   display: inline-flex;
   align-items: center;

@@ -43,5 +43,10 @@ export function validateProductForm(values: ProductFormValues): ProductFormError
     errors.rating = 'Рейтинг обязателен'
   }
 
+  const description = values.description.trim()
+  if (!description) {
+    errors.description = 'Описание обязательно'
+  }
+
   return errors
 }
