@@ -15,8 +15,9 @@ export function ProductForm() {
       return
     }
 
-    const formData = new FormData(e.currentTarget)
-    const availableInput = e.currentTarget.elements.namedItem('available') as HTMLInputElement | null
+    const form = e.currentTarget
+    const formData = new FormData(form)
+    const availableInput = form.elements.namedItem('available') as HTMLInputElement | null
     const name = String(formData.get('name') ?? '')
     const price = Number(formData.get('price') ?? 0)
     const originalPrice = Number(formData.get('originalPrice') ?? 0)
@@ -46,27 +47,30 @@ export function ProductForm() {
     }
 
     setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 800))
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 800))
 
-    dispatch(addProduct({
-      name,
-      price,
-      originalPrice,
-      category,
-      brand,
-      rating,
-      reviewsCount,
-      available,
-      description,
-      features,
-      isNew: true,
-      hasDiscount: originalPrice > price,
-    }))
-    dispatch(showNotification('Товар успешно добавлен'))
-    setTimeout(() => dispatch(clearNotification()), 2500)
-    setErrors({})
-    e.currentTarget.reset()
-    setIsSubmitting(false)
+      dispatch(addProduct({
+        name,
+        price,
+        originalPrice,
+        category,
+        brand,
+        rating,
+        reviewsCount,
+        available,
+        description,
+        features,
+        isNew: true,
+        hasDiscount: originalPrice > price,
+      }))
+      dispatch(showNotification('Товар успешно добавлен'))
+      setTimeout(() => dispatch(clearNotification()), 2500)
+      setErrors({})
+      form.reset()
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
