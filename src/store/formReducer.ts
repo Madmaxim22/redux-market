@@ -1,36 +1,41 @@
 import { SET_FORM_FIELD, ADD_FEATURE, REMOVE_FEATURE, VALIDATE_FORM, CLEAR_FORM, SET_SUBMITTING } from './action'
 import { setFormField, addFeature, removeFeature, validateForm, clearForm, setSubmitting } from './action'
 import { validateProductForm, type ProductFormValues } from './validateProductForm'
+import { CATEGORIES } from './types'
 
 
 type FormState = {
   name: string
-  price: string
-  originalPrice: string
+  price: number
+  originalPrice: number
   category: string
   brand: string
-  rating: string
-  reviewsCount: string
+  rating: number
+  reviewsCount: number
   available: boolean
   description: string
   features: string[]
   isSubmitting: boolean
   errors: Record<string, string>
+  isNew: boolean
+  hasDiscount: boolean
 }
 
 const initialState: FormState = {
   name: '',
-  price: '',
-  originalPrice: '',
-  category: '',
+  price: 0,
+  originalPrice: 0,
+  category: CATEGORIES[0],
   brand: '',
-  rating: '',
-  reviewsCount: '',
+  rating: 4,
+  reviewsCount: 0,
   available: false,
   description: '',
   features: [],
   isSubmitting: false,
   errors: {},
+  isNew: false,
+  hasDiscount: false,
 }
 
 type FormAction = ReturnType<typeof setFormField> 

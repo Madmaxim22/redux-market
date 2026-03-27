@@ -1,4 +1,4 @@
-import type { Product } from './types'
+import type { Product, RootState } from './types'
 import { nanoid } from 'nanoid'
 
 export const ADD_PRODUCT = 'ADD_PRODUCT' as const
@@ -55,7 +55,9 @@ export const setShowOnlyFavorites = (value: boolean) => ({
   payload: value,
 })
 
-export const setFormField = (field: string, value: any) => ({
+type FormField = keyof RootState['form']
+
+export const setFormField = <K extends FormField>(field: K, value: RootState['form'][K]) => ({
   type: SET_FORM_FIELD,
   payload: { field, value },
 })
