@@ -1,8 +1,8 @@
-type SortBy = 'name' | 'price' | 'rating'
+import type { SortBy, SortOrder } from '../../store/action'
 
-type SortControlsProps = {
+export type SortControlsProps = {
   sortBy: SortBy
-  sortOrder: 'asc' | 'desc'
+  sortOrder: SortOrder
   selectedCategory: string
   selectedBrand: string
   searchQuery: string
