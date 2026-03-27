@@ -3,29 +3,8 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { addProduct, showNotification, clearNotification } from '../../store/action'
 import { validateProductForm } from '../../store/validateProductForm'
-
-function getStarFillPercent(rating: number, starIndex: number) {
-  const fill = (rating - starIndex) * 100
-  return Math.max(0, Math.min(100, fill))
-}
-
-function renderRatingStars(rating: number) {
-  return (
-    <span className="rating-stars" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((starIndex) => (
-        <span key={starIndex} className="rating-stars__item">
-          <span className="rating-stars__base">☆</span>
-          <span
-            className="rating-stars__fill"
-            style={{ width: `${getStarFillPercent(rating, starIndex)}%` }}
-          >
-            ★
-          </span>
-        </span>
-      ))}
-    </span>
-  )
-}
+import { RatingInput } from './RatingInput'
+import { FeatureInput } from './FeatureInput'
 
 export function ProductForm() {
   const dispatch = useDispatch()
@@ -150,22 +129,7 @@ export function ProductForm() {
         </select>
         <input className="input" type="text" name="brand" placeholder="Бренд"  />
         {errors.brand && <p className="form-error">{errors.brand}</p>}
-        <div className="rating-control">
-          <label htmlFor="rating" className="rating-control__label">
-            Рейтинг: <strong>{ratingValue.toFixed(1)}</strong> {renderRatingStars(ratingValue)}
-          </label>
-          <input
-            id="rating"
-            className="input rating-slider"
-            type="range"
-            name="rating"
-            min={1}
-            max={5}
-            step={0.1}
-            value={ratingValue}
-            onChange={(event) => setRatingValue(Number(event.target.value))}
-          />
-        </div>
+        <RatingInput value={ratingValue} onChange={setRatingValue} />
         {errors.rating && <p className="form-error">{errors.rating}</p>}
         <input className="input" type="number" name="reviewsCount" placeholder="Количество отзывов" min={0} step={1} defaultValue={0} />
         <label className="checkbox-row">
@@ -200,42 +164,13 @@ export function ProductForm() {
             <img className="image-upload__preview" src={imagePreview} alt="Предпросмотр товара" />
           )}
         </div>
-        <div className="feature-control">
-          <label className="feature-control__label" htmlFor="feature-input">Особенности</label>
-          <div className="feature-control__row">
-            <input
-              id="feature-input"
-              className="input"
-              type="text"
-              value={featureInput}
-              onChange={(event) => setFeatureInput(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  event.preventDefault()
-                  addFeature()
-                }
-              }}
-              placeholder="Введите особенность и нажмите Enter"
-            />
-            <button type="button" className="feature-control__add-btn" onClick={addFeature}>
-              Добавить
-            </button>
-          </div>
-          {features.length > 0 && (
-            <div className="feature-tags" aria-label="Список особенностей">
-              {features.map((feature, index) => (
-                <button
-                  key={`${feature}-${index}`}
-                  type="button"
-                  className="feature-tag"
-                  onClick={() => removeFeature(index)}
-                >
-                  {feature} <span aria-hidden="true">x</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <FeatureInput
+          value={featureInput}
+          features={features}
+          onValueChange={setFeatureInput}
+          onAdd={addFeature}
+          onRemove={removeFeature}
+        />
         <button className="submit-btn" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Добавление...' : 'Добавить товар'}
         </button>
