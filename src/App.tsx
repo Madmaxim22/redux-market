@@ -1,6 +1,8 @@
 import './App.css'
 import { ProductForm } from './components/ProductForm/ProductForm'
 import { ProductGrid } from './components/ProductCatalog/ProductGrid'
+import { ProductStats } from './components/ProductCatalog/ProductStats'
+import { SortControls } from './components/ProductCatalog/SortControls'
 import { useDispatch, useSelector } from 'react-redux'
 import type { RootState } from './store/types'
 import { setSort } from './store/action'
@@ -17,20 +19,12 @@ function App() {
 
       <section className="catalog-section">
         <div className="catalog-toolbar">
-          <p className="counter">Показано товаров: {products.length}</p>
-          <div className="sort-controls">
-            <label>
-              <span>Сортировка:</span>
-              <select
-                value={sortBy}
-                onChange={(event) => dispatch(setSort(event.target.value as 'name' | 'price' | 'rating', sortOrder))}
-              >
-                <option value="name">По названию</option>
-                <option value="price">По цене</option>
-                <option value="rating">По рейтингу</option>
-              </select>
-            </label>
-          </div>
+          <ProductStats shownCount={products.length} />
+          <SortControls
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSortByChange={(value) => dispatch(setSort(value, sortOrder))}
+          />
         </div>
 
         {notification && <div className="notification">{notification}</div>}
