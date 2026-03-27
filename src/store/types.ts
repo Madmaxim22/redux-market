@@ -54,6 +54,7 @@ export interface RootState {
     sortOrder: 'asc' | 'desc';
     selectedCategory: string;
     selectedBrand: string;
+    searchQuery: string;
     notification: string | null;
   };
 }
