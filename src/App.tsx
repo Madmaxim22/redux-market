@@ -24,6 +24,7 @@ function App() {
             sortBy={sortBy}
             sortOrder={sortOrder}
             onSortByChange={(value) => dispatch(setSort(value, sortOrder))}
+            onSortOrderToggle={() => dispatch(setSort(sortBy, sortOrder === 'asc' ? 'desc' : 'asc'))}
           />
         </div>
 
